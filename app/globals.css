@@ -1,0 +1,316 @@
+@import "tailwindcss";
+
+:root {
+  --font-geist-sans: var(--font-geist-sans);
+  --font-geist-mono: var(--font-geist-mono);
+}
+
+body {
+  font-family: var(--font-geist-sans);
+}
+
+/* Glassmorphism styles for admin panel */
+.glass {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+.glass-dark {
+  background: rgba(15, 23, 42, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(16px);
+}
+
+.card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-radius: 1rem;
+  overflow: hidden;
+}
+
+.kpi-card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-radius: 1rem;
+  padding: 1.5rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn {
+  @apply px-4 py-2 rounded-xl font-medium text-sm transition-all active:scale-[0.985];
+}
+
+.btn-primary {
+  @apply bg-violet-600 hover:bg-violet-500 text-white;
+}
+
+.btn-outline {
+  @apply border border-white/20 hover:bg-white/5 text-white/90 hover:text-white;
+}
+
+.btn-danger {
+  @apply bg-red-600 hover:bg-red-500 text-white;
+}
+
+.btn-success {
+  @apply bg-emerald-600 hover:bg-emerald-500 text-white;
+}
+
+.table {
+  @apply w-full border-collapse text-sm;
+}
+
+.table th {
+  @apply px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-white/60 border-b border-white/10;
+}
+
+.table td {
+  @apply px-4 py-3.5 border-b border-white/10 align-middle;
+}
+
+.table tbody tr:hover {
+  @apply bg-white/5;
+}
+
+.tag {
+  @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+}
+
+.tag-green {
+  @apply bg-emerald-500/10 text-emerald-400 border border-emerald-500/20;
+}
+
+.tag-red {
+  @apply bg-red-500/10 text-red-400 border border-red-500/20;
+}
+
+.tag-gold {
+  @apply bg-amber-500/10 text-amber-400 border border-amber-500/20;
+}
+
+.tag-blue {
+  @apply bg-blue-500/10 text-blue-400 border border-blue-500/20;
+}
+
+.tag-purple {
+  @apply bg-violet-500/10 text-violet-400 border border-violet-500/20;
+}
+
+.tag-gray {
+  @apply bg-white/10 text-white/70 border border-white/20;
+}
+
+.sidebar-item {
+  @apply flex items-center gap-3 px-4 py-2.5 text-sm rounded-xl transition-all cursor-pointer;
+}
+
+.sidebar-item:hover {
+  @apply bg-white/5 text-white;
+}
+
+.sidebar-item.active {
+  @apply bg-white/10 text-white border-l-2 border-violet-500;
+}
+
+.sub-item {
+  @apply flex items-center pl-11 pr-4 py-1.5 text-sm text-white/70 hover:text-white hover:bg-white/5 rounded-lg cursor-pointer transition-all;
+}
+
+.sub-item.active {
+  @apply text-violet-400 bg-white/5;
+}
+
+.filter-input {
+  @apply bg-white/5 border border-white/10 rounded-xl px-4 py-2 text-sm outline-none focus:border-violet-500/50 placeholder:text-white/40;
+}
+
+.filter-select {
+  @apply bg-white/5 border border-white/10 rounded-xl px-3 py-2 text-sm outline-none cursor-pointer;
+}
+
+.page-header {
+  @apply flex items-center justify-between mb-6;
+}
+
+.page-title {
+  @apply text-2xl font-semibold tracking-tight;
+}
+
+.page-sub {
+  @apply text-sm text-white/60 mt-1;
+}
+
+/* For the HTML template adapted styles */
+.status-timeline {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  margin-bottom: 14px;
+  font-size: 0.7rem;
+}
+
+.st-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  flex: 1;
+  position: relative;
+}
+
+.st-step::after {
+  content: '';
+  position: absolute;
+  top: 11px;
+  left: 50%;
+  width: 100%;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.1);
+  z-index: 0;
+}
+
+.st-step:last-child::after {
+  display: none;
+}
+
+.st-dot {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.05);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.65rem;
+  z-index: 1;
+  position: relative;
+}
+
+.st-dot.done {
+  background: #10b981;
+  border-color: #10b981;
+  color: white;
+}
+
+.st-dot.active {
+  background: #f59e0b;
+  border-color: #f59e0b;
+  box-shadow: 0 0 8px rgba(245, 158, 11, 0.5);
+  color: white;
+}
+
+.st-dot.fail {
+  background: #ef4444;
+  border-color: #ef4444;
+  color: white;
+}
+
+.st-label {
+  color: rgba(255, 255, 255, 0.6);
+  text-align: center;
+  white-space: nowrap;
+  font-size: 0.65rem;
+}
+
+.payout-card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-radius: 1rem;
+  padding: 1.25rem;
+  margin-bottom: 1rem;
+}
+
+.transfer-panel,
+.reject-panel {
+  @apply mt-4 p-4 rounded-xl border;
+}
+
+.transfer-panel {
+  background: rgba(245, 158, 11, 0.08);
+  border-color: rgba(245, 158, 11, 0.25);
+}
+
+.reject-panel {
+  background: rgba(239, 68, 68, 0.08);
+  border-color: rgba(239, 68, 68, 0.25);
+}
+
+.live-call {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-radius: 0.75rem;
+  margin-bottom: 0.5rem;
+}
+
+.approval-card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-radius: 1rem;
+  padding: 1.25rem;
+  margin-bottom: 1rem;
+  display: flex;
+  gap: 1rem;
+}
+
+.setting-row {
+  @apply flex items-center justify-between py-3 border-b border-white/10 last:border-b-0;
+}
+
+.setting-key {
+  @apply text-sm font-mono font-medium;
+}
+
+.setting-desc {
+  @apply text-xs text-white/60 mt-0.5;
+}
+
+.mini-chart {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  height: 60px;
+  padding: 0 0 4px;
+}
+
+.mini-bar {
+  flex: 1;
+  border-radius: 3px 3px 0 0;
+  min-width: 8px;
+  transition: opacity .2s;
+  cursor: default;
+}
+
+.mini-bar:hover {
+  opacity: .7;
+}
+
+.chart-labels {
+  display: flex;
+  gap: 4px;
+  margin-top: 4px;
+}
+
+.chart-label {
+  flex: 1;
+  text-align: center;
+  font-size: 0.65rem;
+  color: rgba(255, 255, 255, 0.5);
+}
