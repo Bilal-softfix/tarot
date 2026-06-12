@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  // reactCompiler: true,
+  reactCompiler: true,
   images:{
     unoptimized: true,
     remotePatterns:[
@@ -12,6 +12,9 @@ const nextConfig: NextConfig = {
          pathname:"/uploads/**"
       }
     ]
+  },
+  experimental: {
+    optimizePackageImports: ['lucide-react', 'react-hot-toast'],
   },
 };
 

@@ -1,7 +1,7 @@
 // src/components/dashboard/Sidebar.tsx
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { useDashboard } from "@/context/DashboardContext";
 import type { LucideIcon } from "lucide-react";
 import {
@@ -193,29 +193,46 @@ const Sidebar: React.FC = () => {
   const { activeSection, navigate, logout, sidebarOpen, toggleSidebar } =
     useDashboard();
 
-  const [openMenus, setOpenMenus] =
-    useState<Record<string, boolean>>(defaultOpenMenus);
+  //   const [openMenus, setOpenMenus] =
+  //     useState<Record<string, boolean>>(defaultOpenMenus);
 
   // Auto-expand parent when a child route is active
-  useEffect(() => {
-    setOpenMenus((prev) => {
-      const next = { ...prev };
-      navigation.forEach((section) => {
-        section.items.forEach((item) => {
-          if (
-            item.type === "group" &&
-            item.items.some((sub) => sub.id === activeSection)
-          ) {
-            next[item.id] = true;
-          }
-        });
+  //   useEffect(() => {
+  //     setOpenMenus((prev) => {
+  //       const next = { ...prev };
+  //       navigation.forEach((section) => {
+  //         section.items.forEach((item) => {
+  //           if (
+  //             item.type === "group" &&
+  //             item.items.some((sub) => sub.id === activeSection)
+  //           ) {
+  //             next[item.id] = true;
+  //           }
+  //         });
+  //       });
+  //       return next;
+  //     });
+  //   }, [activeSection]);
+
+  const openMenus = useMemo(() => {
+    const next: Record<string, boolean> = { ...defaultOpenMenus };
+
+    navigation.forEach((section) => {
+      section.items.forEach((item) => {
+        if (
+          item.type === "group" &&
+          item.items.some((sub) => sub.id === activeSection)
+        ) {
+          next[item.id] = true;
+        }
       });
-      return next;
     });
+
+    return next;
   }, [activeSection]);
 
-  const toggleMenu = (key: string) =>
-    setOpenMenus((prev) => ({ ...prev, [key]: !prev[key] }));
+  //   const toggleMenu = (key: string) =>
+  //     setOpenMenus((prev) => ({ ...prev, [key]: !prev[key] }));
 
   const isGroupActive = (group: GroupItem) =>
     group.items.some((item) => item.id === activeSection);
@@ -291,7 +308,7 @@ const Sidebar: React.FC = () => {
       <div key={item.id}>
         <button
           type="button"
-          onClick={() => toggleMenu(item.id)}
+          onClick={() => openMenus}
           aria-expanded={open}
           aria-controls={`${item.id}-submenu`}
           className={cn(

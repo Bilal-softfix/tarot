@@ -1,18 +1,16 @@
 "use client";
 
-import { useState } from "react";
-// import { useLoginMutation } from "./store/login.api";
-// import { tokenService } from "./services/token.service";
+import { FormEvent, useState } from "react";
+
 import { useLogin } from "./hooks/useLogin";
 
 const Login = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
-  // const [loginMutation, { isLoading: isLoggingIn }] = useLoginMutation();
-  const { login } = useLogin();
+  const { login, isLoggingIn } = useLogin();
 
-  const handleSubmit = async (e: any) => {
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     await login(email, password);
   };
@@ -103,7 +101,7 @@ const Login = () => {
                   type="submit"
                   className="w-full rounded-xl bg-violet-600 py-3 font-medium transition hover:bg-violet-500"
                 >
-                  Login
+                  {isLoggingIn ? "Logging in ..." : "Login"}
                 </button>
               </form>
             </div>

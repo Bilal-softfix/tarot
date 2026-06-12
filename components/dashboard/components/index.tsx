@@ -5,7 +5,7 @@ import { useDashboard } from "@/context/DashboardContext";
 import { mockTransactions, mockLiveCalls } from "../data/mock";
 import { DollarSign, PhoneCall, Sparkles, Users } from "lucide-react";
 
-import PageHeader from "./PageHeader";
+// import PageHeader from "./PageHeader";
 import StatsGrid from "./StatsGrid";
 import RevenueChart from "./RevenueChart";
 import AlertsPanel from "./AlertsPanel";
@@ -103,7 +103,7 @@ const Dashboard: React.FC = () => {
   return (
     <div className="mx-auto max-w-7xl space-y-6">
       {/* Header */}
-      <PageHeader
+      {/* <PageHeader
         title="Dashboard"
         subtitle={`Welcome back, Super Admin · ${today}`}
         actions={
@@ -124,7 +124,7 @@ const Dashboard: React.FC = () => {
             </button>
           </>
         }
-      />
+      /> */}
 
       {/* KPI Stats */}
       <StatsGrid stats={stats} />

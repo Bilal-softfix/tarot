@@ -1,7 +1,9 @@
-import Login from "@/components/login/page";
+// import Login from "@/components/login/page";
+
+import LoginPage from "@/modules/auth/components/login";
 
 const Page = () => {
-  return <Login />;
+  return <LoginPage />;
 };
 
 export default Page;

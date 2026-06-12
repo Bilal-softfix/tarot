@@ -1,0 +1,1 @@
+export { uploadApi, useUploadFileMutation } from './api/upload.api';

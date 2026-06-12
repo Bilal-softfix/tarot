@@ -11,38 +11,18 @@ class TokenService {
 storeAuth( tokens: string): void {
 
     localStorage.setItem(this.KEYS.ACCESS_TOKEN, tokens);
-
-
-//       const sameSite =
-//   process.env.NEXT_PUBLIC_ENV === 'production'
-//     ? "strict" as const
-//     : "lax" as const;
-
-
-//     const cookieOptions = {
-//       expires: rememberMe ? 7 : undefined,
-//       sameSite:sameSite,
-//       secure: (process.env.NEXT_PUBLIC_ENV === 'production'),
-//     };
-//     cookies.set(this.KEYS.ACCESS_TOKEN, tokens, cookieOptions);
 }
 
  getAccessToken(): string | null {
     return (
-      // localStorage.getItem(this.KEYS.ACCESS_TOKEN) ||
-      // sessionStorage.getItem(this.KEYS.ACCESS_TOKEN) ||
+
       Cookies.get(this.KEYS.ACCESS_TOKEN) ||
       null
     );
   }
  setAccessToken(token:string){
     return (
-      // localStorage.setItem(this.KEYS.ACCESS_TOKEN,token) 
-      // ||
-      // sessionStorage.setItem(this.KEYS.ACCESS_TOKEN,token) ||
       Cookies.set(this.KEYS.ACCESS_TOKEN,token)
-      //  ||
-      // null
     );
   }
  removeAccessToken(){
@@ -52,8 +32,6 @@ storeAuth( tokens: string): void {
   isAuthenticated(): boolean {
     return !!this.getAccessToken();
   }
-
-
 
 }
 
